@@ -38,3 +38,10 @@ The trade-off is that `emit` allocates a small list on every call. That cost buy
 ## The awkward edge
 
 `off` removes only the first registration that matches the given callable. If you register the same function twice with `on`, you must call `off` twice to remove both registrations. The emitter does not de-duplicate listeners because doing so would silently change the number of times a listener runs, and callers often rely on registering the same handler for multiple independent reasons.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
